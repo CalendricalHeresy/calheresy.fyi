@@ -11,5 +11,5 @@ The name CalHeresy (or rather, "Yours in Calendrical Heresy") is from the Ninefo
 This website uses jekyll and is [hosted on Github](https://github.com/CalendricalHeresy/calheresy.fyi). 
 
 You can find me on:
-- Github: https://github.com/CalendricalHeresy
+- [Github](https://github.com/CalendricalHeresy)
 - [Goodreads](https://www.goodreads.com/user/show/136389563-calendricalheresy)
