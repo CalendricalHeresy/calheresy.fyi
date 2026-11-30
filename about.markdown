@@ -13,3 +13,6 @@ This website uses jekyll and is [hosted on Github](https://github.com/Calendrica
 You can find me on:
 - [Github](https://github.com/CalendricalHeresy)
 - [Goodreads](https://www.goodreads.com/user/show/136389563-calendricalheresy)
+- [Bluesky](https://bsky.app/profile/calheresy.fyi)
+
+or contact me per mail: [contact@calheresy.fyi](mailto:contact@calheresy.fyi)
