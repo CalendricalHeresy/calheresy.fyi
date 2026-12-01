@@ -1,6 +1,6 @@
 Personal website.
 
-All Rights Reserved if not noted otherwise.
+All Rights Reserved unless noted otherwise.
 
 Visit https://calheresy.fyi
 
