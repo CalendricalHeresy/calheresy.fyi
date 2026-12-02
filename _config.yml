@@ -27,7 +27,7 @@ url: "https://calheresy.fyi" # the base hostname & protocol for your site, e.g. 
 github_username:  
 
 # Build settings
-remote_theme: michaelnordmeyer/jekyll-theme-nix
+remote_theme: CalendricalHeresy/jekyll-theme-some
 plugins:
   - jekyll-remote-theme
   - jekyll-feed
