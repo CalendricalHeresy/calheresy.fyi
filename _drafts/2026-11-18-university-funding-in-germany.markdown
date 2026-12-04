@@ -47,4 +47,4 @@ What is surprising are regional differences: Taking the average of Universities 
 
 The rich southern states Bavaria and Baden-Württemberg rank fifth and seventh, respectively. 
 
-![Chart of university spending per state](/assets/uni_funding/spending_universities_states.svg) *Missing: Berlin: 15086, Bremen: 23752, Saarland: 26689*
+![Chart of university spending per state](/assets/uni_funding/spending_universities_states.svg) *Missing: Berlin: 15086, Bremen: 23752, Hamburg: 17664, Saarland: 26689*

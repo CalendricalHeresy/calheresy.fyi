@@ -1,0 +1,33 @@
+<style>
+    .nav-container ul {
+        /* Select the ul element in the navigation (the one in which the bullet points (li) live) */
+        display: grid; /* Makes it behave pretty */
+        gap: 0.5rem; /* Gap between the li elements */
+        list-style-type: none; /* Removes the Bullet point icons - */
+        padding: 0; /* Removes the default padding of bullet points */
+        }
+    
+    @media(min-width: 40rem) { /* Responsive: If its wide enough, have 3 columns, else have 1 column */
+        .nav-container ul {
+            grid-template-columns: 1fr 1fr 1fr;
+        }
+    }
+    .nav-container li { /* The list elements */
+        /* Change the color of the buttons depending on if the user has a light theme or a dark theme*/
+        background-color: light-dark(color-mix(in srgb, Canvas 95%, black), color-mix(in srgb, Canvas 80%, black));
+        /* Make the text in the center only and do not let it wrap*/
+        text-align: center;
+        text-wrap: nowrap;
+        /* Border stylings */
+        border: 1px solid black;
+        border-radius: 5px;
+        padding: 0;
+    }
+    .nav-container li:hover { /* On hover, change the color of the button to the background */
+        background-color: transparent;
+    }
+    .nav-container li a { /* Make it so that the entire li element is covered by the link and not just the text */
+        display: block;
+        padding-inline: 2rem;
+    }
+</style>
