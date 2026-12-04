@@ -1,9 +1,10 @@
 ---
 layout: page
 title:  "Data for my University Funding Post"
+# Readd before final publish: {% post_url 2026-11-18-university-funding-in-germany %} at POST URL
 ---
 
-Data and tables used for [my post on university funding in Germany]({% post_url 2026-11-18-university-funding-in-germany %}). The data is for 2024 (or 2024/2025 semester when applicable).
+Data and tables used for [my post on university funding in Germany](POST URL). The data is for 2024 (or 2024/2025 semester when applicable).
 
 ---
 
