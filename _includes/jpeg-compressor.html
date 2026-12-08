@@ -1,0 +1,495 @@
+<style>
+    .section {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        max-width: 100%;
+    }
+
+    .section > * {
+        flex: 1;
+        min-width: 15rem;
+        height: 10rem;
+        background-color: var(--element-color);
+        border: solid black 1px;
+        border-radius: 5px;
+        text-align: center;
+        align-content: center;
+        text-wrap: nowrap;
+    }
+
+    .upload-field {
+        font-size: inherit;
+        height: 10rem;
+        text-wrap: wrap;
+        display: block;
+    }
+    .upload-field:hover {
+        background-color: Canvas;
+    }
+
+    @media(max-width: 40rem) { 
+        .upload-field {
+            height: initial;
+        }
+    }
+    @media(max-width: 20rem) { 
+        .section > * {
+            min-width: 100%;
+        }
+    }
+
+    #orig-preview-field:has(img[src]:not([src=""])) span {
+        display: none;
+    }
+    #orig-preview-field:has(img[src]:not([src=""])) img {
+        object-fit: scale-down;
+        display: block;
+        width: 95%;
+        height: 95%;  
+    }
+
+    .button {
+        background-color: var(--element-color);   
+        text-align: center;
+        text-wrap: nowrap;
+        /* Border stylings */
+        border: 1px solid black;
+        border-radius: 5px;
+        padding: 0.3rem;
+        font-size: inherit;
+    }
+
+    .button:hover {
+        background-color: Canvas;
+    }
+
+    .inline {
+        display: flex;
+        align-items: center;
+        gap: 0.4em;
+    }
+
+    #preview-section:has(div) {
+        margin-bottom: 1rem;
+    }
+
+    .preview-item {
+        display: flex;
+        flex-direction: column;
+        padding: 0.25rem;
+    }
+    .preview-buttons {
+        padding-top: 0.25rem;
+    }
+    .preview-buttons button {
+        background-color: Canvas;   
+        text-align: center;
+        text-wrap: nowrap;
+        /* Border stylings */
+        border: 1px solid black;
+        border-radius: 5px;
+        padding: 0.2rem;   
+    }
+    .preview-buttons button:hover {
+        background-color: var(--element-color);
+    }
+    .preview-image {
+        flex: 1;                  
+        min-height: 0; 
+    }
+    .preview-image img {
+        object-fit: contain;
+        display: block;
+        width: 100%;
+        height: 100%; 
+    }
+
+    /* Options */
+    #options {
+        margin-top: 1rem;
+        width: 100%;
+        background-color: var(--element-color);
+        border: solid black 1px;
+        border-radius: 5px;
+        text-align: center;
+        align-content: center;
+        text-wrap: nowrap;
+        padding-block: 0.2rem;
+    }
+    #options details:hover {
+        background-color: Canvas;
+    }
+    .option-box {
+        display: flex;
+        flex-wrap: wrap;
+        column-gap: 0.3rem;
+        font-size: 0.8rem;
+        line-height: 1;
+        align-items: center;
+    }
+    .option-box input, .option-box output {
+        margin: 0.1rem;
+        max-width: 7ch;
+    }
+
+
+    #status-bar {
+        width: 100%;
+        min-height: 2rem;
+        background-color: var(--element-color);
+        border: solid black 1px;
+        border-radius: 5px;
+        text-align: center;
+        align-content: center;
+        line-height: 1;
+    }
+</style>
+
+<div class="upload-section section">
+    <input type="file" id="file-input" accept="image/*" hidden>
+    <button id="drop-input" class="upload-field">
+        <span>Drag & Drop anywhere</span><br>
+        <span>(Click to upload)</span>
+    </button>
+    <div id="orig-preview-field"><span>Preview</span><img alt="The image uploaded by the user" id="orig-preview"></div>
+</div>
+
+<div id="options">
+    <details id="basic-options">
+        <summary>Options</summary>
+        <div class="option-box">
+            <div><label for="numimg">Number of Images:</label><input type="number" name="numimg" id="numimg" min="1" value="10"></div>
+            <div><label for="step">Stepsize for Quality:</label><input type="number" name="step" id="step" min="1" value="1" max="100"></div>
+            <div style="display: block;"><label for="max-qual">Max Quality:</label><output id="max-qual">10</output></div>
+            <div><label for="colorspace">Color Space:</label>
+                <select name="colorspace" id="colorspace">
+                    <option value="3">YCbCr</option>
+                    <option value="2">RGB</option>
+                    <option value="1">Grayscale</option>
+                </select>
+            </div>
+            <div><label for="saturate">Saturation:</label><input type="number" name="saturate" id="saturate" value="1" step="0.05"></div>
+            <div><label for="contrast">Contrast:</label><input type="number" name="contrast" id="contrast" value="1" step="0.05"></div>
+        </div>
+    </details>
+    <details id="advanced-options">
+        <summary>Advanced Options (WIP)</summary>
+        <div class="option-box">
+            <div><label for="chroma-qual">Separate Chroma Quality:</label><input type="checkbox" name="chroma_qual" id="chroma-qual"></div>
+            <div id="chroma_div"><label for="chroma">Chroma Quality Value:</label><input type="number" name="chroma" id="chroma" min="0" max="100"></div>
+            <div><label for="smoothing">Smoothing:</label><input type="number" name="smoothing" id="smoothing" min="0" value="0"></div>
+            <div><label for="optimize">Optimize Encoding:</label><input type="checkbox" name="optimize" id="optimize"></div>
+            <!-- 
+                quant_table: 3,
+                trellis_multipass: false,
+                trellis_opt_zero: false,
+                trellis_opt_table: false,
+                trellis_loops: 1,
+                auto_subsample: true,
+                chroma_subsample: 2,
+            -->
+        </div>
+    </details>
+</div>
+
+<div class="inline"><h2>Results</h2><button class="button" id="rerun">Rerun</button></div>
+
+<div id="preview-section" class="section"></div>
+
+<div id="status-bar" role="status">Add an image above</div>
+
+<template id="preview-item-template">
+    <div class="preview-item">
+        <div class="preview-image"><img></div>
+        <div class="preview-buttons">
+            <button class="preview-download"> Download </button>
+            <button class="preview-copy"> Copy </button>
+        </div>    
+    </div>
+</template>
+
+<script type="module">
+    // Compression Library
+    import { decode, encode } from 'https://esm.sh/@jsquash/jpeg';
+
+    // getting all elements that use js
+    const drop_input = document.getElementById("drop-input");
+    const file_input = document.getElementById("file-input");
+    const orig_preview = document.getElementById("orig-preview");
+    const template = document.getElementById('preview-item-template');
+    const previews = document.getElementById('preview-section');
+    const status = document.getElementById("status-bar");
+    // Options
+    const numimg = document.getElementById("numimg");
+    const step = document.getElementById("step");
+    const max_qual = document.getElementById("max-qual");
+    const smoothing = document.getElementById("smoothing");
+    const chroma_qual = document.getElementById("chroma-qual");
+    const chroma = document.getElementById("chroma");
+    const colorspace = document.getElementById("colorspace");
+    const rerun = document.getElementById("rerun");
+    const optimize = document.getElementById("optimize");
+    const saturate = document.getElementById("saturate");
+    const contrast = document.getElementById("contrast");
+
+
+    // Save master image for later
+    let  master_image = null;
+
+    
+    // Option Functionality
+    // Global option values
+    let numImages = parseInt(numimg.value, 10);
+    let stepSize = parseInt(step.value, 10);
+    let maxQuality = 0;
+    let smoothingValue = parseInt(smoothing.value, 10);
+    let separateChroma = chroma_qual.checked;
+    let chromaQuality = parseInt(chroma.value, 10) || 0;
+    let colorSpace = colorspace.value;
+    let optimize_val = optimize.checked;
+    let saturate_val = saturate.value;
+    let contrast_val = contrast.value;
+
+    // Max quality = numimg * step (e.g. 10 images at step 1 -> 10)
+    function updateMaxQuality() {
+        maxQuality = Math.min(numImages * stepSize, 100);
+        max_qual.value = maxQuality;
+    }
+
+    numimg.addEventListener("input", () => {
+        const v = parseInt(numimg.value, 10);
+        if (isNaN(v) || v < 1) return;
+        numImages = v;
+        updateMaxQuality();
+    });
+
+    step.addEventListener("input", () => {
+        const v = parseInt(step.value, 10);
+        if (isNaN(v) || v < 1 || v > 100) return;
+        stepSize = v;
+        updateMaxQuality();
+    });
+
+    smoothing.addEventListener("input", () => {
+        const v = parseInt(smoothing.value, 10);
+        if (isNaN(v) || v < 0) return;
+        smoothingValue = v;
+    });
+
+    chroma_qual.addEventListener("change", () => {
+        separateChroma = chroma_qual.checked;
+        chroma_div.style.display = separateChroma ? "" : "none";
+    });
+
+    chroma.addEventListener("input", () => {
+        const v = parseInt(chroma.value, 10);
+        if (isNaN(v) || v < 0 || v > 100) return;
+        chromaQuality = v;
+    });
+
+    colorspace.addEventListener("change", () => {
+        colorSpace = colorspace.value;
+    });
+
+    optimize.addEventListener("change", () => {
+        optimize_val = optimize.checked;
+    });
+
+    saturate.addEventListener("input", () => {
+        const v = saturate.value;
+        if (isNaN(v) || v < 0) return;
+        saturate_val = v;
+        toPixels(master_image);
+    });
+
+    contrast.addEventListener("input", () => {
+        const v = contrast.value;
+        if (isNaN(v) || v < 0) return;
+        contrast_val = v;
+        toPixels(master_image);
+    });
+
+
+
+    // Initialise derived UI state
+    updateMaxQuality();
+    chroma_div.style.display = separateChroma ? "" : "none";
+
+    // Decoder
+    async function toPixels(file) {
+        let bmp;
+        try {
+            bmp = await createImageBitmap(file);
+        } catch (err) {
+            console.log(err);
+            status.innerHTML = "Could not decode, try again!";
+            return;
+        }
+        // const bmp = await createImageBitmap(file);
+        const canv = new OffscreenCanvas(bmp.width, bmp.height)
+        const ctx = canv.getContext('2d');
+        ctx.fillStyle = '#fff';               // JPEG has no transparency, so PNG/WebP alpha would turn black
+        ctx.fillRect(0, 0, bmp.width, bmp.height);
+
+        // Activate for saturation multiplier
+        const saturate_mult = saturate_val;    
+        const contrast_mult = contrast_val;
+        ctx.filter = (`contrast(${contrast_mult}) saturate(${saturate_mult})`)
+
+        ctx.drawImage(bmp, 0, 0);
+
+        const blob = await canv.convertToBlob({ type: 'image/jpeg' });
+        orig_preview.src = URL.createObjectURL(blob);
+        orig_preview.title = "User image with updated saturation and contrast";
+        return ctx.getImageData(0, 0, bmp.width, bmp.height);
+    }
+
+    // Convert to png
+    async function toPng(blob) {
+        const bmp = await createImageBitmap(blob);
+        const c = new OffscreenCanvas(bmp.width, bmp.height);
+        c.getContext('2d').drawImage(bmp, 0, 0);
+        return c.convertToBlob({ type: 'image/png' });
+    }
+
+
+    // Drag & Drop Support
+    // Accept images on the whole webpage
+    window.addEventListener('dragover', e => e.preventDefault()); // Stops the browser from just opening the image in a new file
+    window.addEventListener('drop', e => {
+        e.preventDefault();
+        handleFiles(e.dataTransfer.files);
+    })
+
+    // File upload support
+    drop_input.addEventListener('click', () => file_input.click());
+    file_input.addEventListener('change', () => {
+        handleFiles(file_input.files);
+        file_input.value = ''; // lets the user re-select the same file later
+    });
+
+    // Copy & Paste support
+    document.addEventListener('paste', e => {
+        const files = e.clipboardData.files;
+        if (files.length) {
+            e.preventDefault();
+            handleFiles(files);
+        }
+    });    
+
+    // Adding the preview / download element
+    function addPreview(src, params) {
+        const clone = template.content.cloneNode(true);
+        const item = clone.querySelector('.preview-item');
+
+        const img = item.querySelector('img')
+        img.src = src;
+        img.title = "Compression Quality: " + params["quality"];
+        img.alt = "User uploaded picture with compression quality of " + params["quality"];
+
+        const download_button = item.querySelector('.preview-download');
+        const copy_button = item.querySelector('.preview-copy');
+
+        download_button.setAttribute('aria-label', `Download at quality ${params["quality"]}`);
+        copy_button.setAttribute('aria-label', `Copy at quality ${params["quality"]}`);
+
+        download_button.addEventListener('click', () => {
+            const a = document.createElement('a');
+            a.href = src;
+            a.download = `compr${params["quality"]}.jpg`;
+            a.click();
+        });
+
+        copy_button.addEventListener('click', async () => {
+            const blob = await (await fetch(src)).blob();
+            await navigator.clipboard.write([
+                new ClipboardItem({ "image/png": toPng(blob) }) // Clipboard only supports PNGs for some reason
+            ]);
+            status.innerHTML = `Copied file quality ${params["quality"]}`
+        });
+
+        previews.append(clone);
+    }
+
+    // Unused
+    async function compress(file, quality) {
+        const pixels = await decode(await file.arrayBuffer());
+        const buffer = await encode(pixels, { quality });
+        return URL.createObjectURL(new Blob([buffer], { type: 'image/jpeg' }));
+    }
+
+    // Thanks claude
+    // Runs one encode in its own worker and gives back the result as a Promise
+    function encodeInWorker(pixels, params) {
+        return new Promise((resolve, reject) => {
+            const worker = new Worker(new URL('worker.js', import.meta.url), { type: 'module' });
+
+            worker.onmessage = (event) => {
+            resolve(event.data.buffer);
+            worker.terminate(); // done, clean up
+            };
+            worker.onerror = (error) => {
+            reject(error);
+            worker.terminate();
+            };
+
+            worker.postMessage({ pixels, params });
+        });
+    }
+
+    async function compressAll(file, qualities) { //This is parallelism I dont understand thanks claude
+        const pixels = await toPixels(file); // Decodes the image into pixels
+        return Promise.all(qualities.map(async quality => {
+            const params = { quality, smoothing: smoothingValue, separate_chroma_quality: separateChroma, chroma_quality: chromaQuality, color_space: colorSpace, optimize_coding: optimize_val}
+            const buffer = await encodeInWorker(pixels, params);
+            return { src: URL.createObjectURL(new Blob([buffer], { type: 'image/jpeg' })), params };
+        }));
+    }
+
+    async function processFiles(file) {
+        const image_url = URL.createObjectURL(file);
+        orig_preview.src = image_url;
+        previews.innerHTML = "" // Clears the preview pane from all previous images!
+        status.style.display = "block"
+        const qualities = [];
+        for (let i = stepSize; i<=maxQuality; i += stepSize) {
+            qualities.push(i); //adds to the end of the array
+        }
+        status.innerHTML = "Compressing (this might take a while)... ";
+            
+        const results = await compressAll(file, qualities);
+            
+        status.innerHTML = "Done compressing! Try adding a new image...";
+
+        for (const { src, params } of results) {
+            addPreview(src, params);
+        }
+    }
+
+    // Rerun
+    rerun.addEventListener("click", () => {
+        if (master_image) {
+            processFiles(master_image)
+        }
+    })
+        
+
+    // Main function
+    async function handleFiles(fileList) {
+        const file = fileList[0];
+        if (!file) return;
+        if (!file.type.startsWith('image/')) {
+            status.innerHTML = "Format not supported!"
+            return;
+        }
+        status.innerHTML = "Processing... " //Change the status
+        if (file.type.startsWith('image/')) {
+            master_image = file;
+            processFiles(file);
+        }
+
+    }
+
+</script>
+
