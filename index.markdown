@@ -14,7 +14,7 @@ layout: home
 <!-- Feel free to edit the amount of bullet points, the element automatically adapts -->
 - [About](about)
 - [Photo Feed](photos)
-- [Blog Posts](#posts)
+- [Projects](projects)
 </div>
 </nav>
 
